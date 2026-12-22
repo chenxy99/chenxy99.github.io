@@ -292,16 +292,24 @@
 </footer>
 <div class="vh" id="status" role="status" aria-live="polite"></div>
 <script>
-/* MapMyVisitors: always load the light map (exactly one #mapmyvisitors). Dark mode inverts it in CSS, so switching
-   themes needs no reload; every reload of the widget would count as an extra visit. */
+/* MapMyVisitors globe (exactly one #mmvst_globe; every load of the widget counts as a visit). It is added after the page
+   has loaded, so a slow third party never holds the page up. But the globe stays hidden until it hears window "load",
+   which has fired by then: send it again once the globe is in place. With reduced motion, site.css shows it still. */
 (function () {
   function add() {
     var slot = document.getElementById('mmv-slot');
-    if (!slot || document.getElementById('mapmyvisitors')) return;
+    if (!slot || document.getElementById('mmvst_globe')) return;
+    new MutationObserver(function (_, seen) {
+      var link = slot.querySelector('.mmvst_outer a');
+      if (!link) return;
+      seen.disconnect();
+      link.setAttribute('aria-label', 'Visitor statistics on MapMyVisitors');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) window.dispatchEvent(new Event('load'));
+    }).observe(slot, { childList: true });
     var s = document.createElement('script');
-    s.id = 'mapmyvisitors';
+    s.id = 'mmvst_globe';
     s.async = true;
-    s.src = 'https://mapmyvisitors.com/map.js?d=LKGKk1GZKcsgDORO-jT8fedBgsMWe2Ur9vSBbYbM8KE&w=a&co=eef1f6&cl=c9d1e0&ct=3b4456';
+    s.src = 'https://mapmyvisitors.com/globe.js?d=PB0y8YTKv4hzG-AV7GcKUx93RcBrUfUSu_EeycmrY_g';
     slot.appendChild(s);
   }
   if (document.readyState === 'complete') add(); else window.addEventListener('load', add);

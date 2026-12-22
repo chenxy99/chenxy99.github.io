@@ -415,12 +415,16 @@ details[open] > summary .i-chev { transform: rotate(180deg); }
 
 /* ---------- Footer ---------- */
 .foot { padding: 48px 0 56px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 14px; }
-/* The widget paints its own background (co= colour); the box stays empty and collapses if the script is blocked. */
-.visitor-map { width: 280px; max-width: 100%; margin: 0 auto 36px; border-radius: 12px; overflow: hidden; }
-.visitor-map a { text-decoration: none; }
-/* The map always loads in light colours; dark mode inverts it (hue-rotate keeps the dots red). */
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #mmv-slot { filter: invert(1) hue-rotate(180deg); } }
-:root[data-theme="dark"] #mmv-slot { filter: invert(1) hue-rotate(180deg); }
+/* The globe takes the width of this box, which stays empty and collapses if the script is blocked. */
+.visitor-map { width: 220px; max-width: 100%; margin: 0 auto 36px; }
+/* It is drawn for white pages: in dark mode its edge would vanish, so give it a sea and soften the glare. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mmvst_inner_shadow { border-radius: 50%; background-color: var(--accent-soft); }
+  :root:not([data-theme="light"]) .mmvst_ref_top { opacity: .5; }
+}
+:root[data-theme="dark"] .mmvst_inner_shadow { border-radius: 50%; background-color: var(--accent-soft); }
+:root[data-theme="dark"] .mmvst_ref_top { opacity: .5; }
+@media (prefers-reduced-motion: reduce) { .mmvst_inner { display: block !important; } }   /* a still globe (see index.html) */
 .foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
 .theme-pick { display: flex; align-items: center; gap: 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .theme-pick legend { float: left; padding: 0; font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); }
